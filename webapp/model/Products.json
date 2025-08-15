@@ -1,0 +1,14 @@
+
+    {
+      "product"         :"",
+      "productName"     :"",
+      "supplierID"      :"",
+      "category"        :"",
+      "quantityPerUnit" :"",
+      "unitPrice"       :"",
+      "unitsInStock"    :"",
+      "unitsOnOrder"    :"",
+      "reorderLevel"    :"",
+      "discontinued"    :""
+    }
+ 

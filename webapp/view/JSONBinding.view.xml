@@ -1,0 +1,90 @@
+<mvc:View 
+    controllerName="sapips.training.jsonbinding.controller.JSONBinding"
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns="sap.m"
+    xmlns:layout="sap.ui.layout.form">
+    <Page id="page" title="my First Page">
+        <content>
+            <Panel id="Panel1" headerText="Data Binding Basics" 
+                        class="sapUiResponsiveMargin"
+                        width="auto">
+            
+                <layout:SimpleForm id="layout1"
+                    editable="true"
+                    layout="ResponsiveGridLayout"
+                    class="sapUiResponsiveMargin">
+
+                    <Label id="Label1" text="EID" />
+                    <Input id="input1"/>
+
+                    <Label id="Label2" text="Enabled"/>
+                    <CheckBox id="checkbox1" selected="false" />
+                </layout:SimpleForm>         
+            </Panel>
+
+            <Panel id="Panel2" headerText="Address Details" 
+                        class="sapUiResponsiveMargin"
+                        width="auto">
+
+                <layout:SimpleForm id="layout2"
+                    editable="true"
+                    layout="ResponsiveGridLayout"
+                    class="sapUiResponsiveMargin">
+
+                    <Label id="LabelAdd" text="Address"/>
+                    <Text id="TextAdd" text="{ /address/street } {/Address/zip}
+                           {/Address/City} {/Address/country}" class="sapUiSmallMarginBottom"/>
+
+                    <Link id="LinkAdd" href="{ path:'/EID', formatter: '.formatter.formatMail' }"/>   
+                    <Label id="Labellink" class="sapUiSmallMarginBegin"/>
+
+                    <Label id="LabelSales" text="Sales Amount" class="sapUiSmallMarginBegin"/>
+                    <Input id="InputSales" class="sapUiSmallMarginBegin" value="{ parts: [ {path: '/SalesAmount'}, {path: '/CurrencyCode'}],
+                        type:'sap.ui.model.type.Currency', formatOptions: { showMeasure: false } }"/>
+                </layout:SimpleForm>
+            </Panel>
+
+            <Panel id="Panel3" headerText="Aggregation Binding" 
+                        class="sapUiResponsiveMargin"
+                        width="auto">
+                        
+                <ObjectListItem  id        = "objectListItem" 
+                                 title     = "{ProductsModel>ProductName}"
+                                 number    = "{ parts: [ {path: 'ProductsModel>unitPrice'}, {path: '/CurrencyCode'} ], type: 'sap.ui.model.type.Currency', formatOptions: {showMeasure: false} }"
+                                 numberUnit= "{/CurrencyCode}" />
+
+                <Text id="text1"   text="QuantityPerUnit"></Text>
+                <Title id="title1" title="{i18n>Current Stock Value}"></Title>
+                <Text id="text2" text = "{ parts: [ {path: 'ProductsModel>unitPrice'}, {path: 'ProductsModel>unitsInStock'}, {path: '/CurrencyCode'} ], formatter: '.formatter.fomatStockValue'}"></Text>
+            </Panel>   
+
+            <Panel id="ProductDetails" headerText="Product Details" class="sapUiResponsiveMargin" width="auto">
+                <layout:SimpleForm id="layout3"
+                    editable="true"
+                    layout="ResponsiveGridLayout"
+                    class="sapUiResponsiveMargin">
+
+                    <Label id="lblProdId" text="ProductID"></Label>
+                    <Input id="inputProdId" ></Input>
+
+                    <Label id="lblProdName" text="ProductName"></Label>
+                    <Input id="inputProdName"></Input>
+
+                    <Label id="lblQuantity" text="QuantityPerUnit"></Label>
+                    <Input id="inputQuantity"></Input>
+
+                    <Label id="lblPrice" text="UnitPrice"></Label>
+                    <Input id="inputPrice"></Input>
+
+                    <Label id="lblStock" text="UnitInStock"></Label>
+                    <Input id="inputStock"></Input>
+
+                    <Label id="lblDisc" text="Discontinued"></Label>
+                    <Input id="inputDisc"></Input>
+                
+                </layout:SimpleForm>
+
+            </Panel>
+        </content>
+    </Page>
+</mvc:View>
